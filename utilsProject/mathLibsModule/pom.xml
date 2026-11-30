@@ -5,6 +5,7 @@
     <artifactId>utilsProject</artifactId>
     <version>1.0</version>
   </parent>
+  
   <artifactId>mathLibsModule</artifactId>
 	<dependencies>
 		<dependency>
