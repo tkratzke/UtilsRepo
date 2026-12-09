@@ -22,17 +22,20 @@ public class ResourcesLister {
 
 	public static class Resource {
 		final public Path _cpEntry;
+		final boolean _fromJarFile;
 		final public String _stringToUse;
 		final public long _size;
 
-		private Resource(final Path cpEntry, final String stringToUse, final long size) {
+		private Resource(final Path cpEntry, final boolean fromJarFile, final String stringToUse, final long size) {
 			_cpEntry = cpEntry;
+			_fromJarFile = fromJarFile;
 			_stringToUse = stringToUse;
 			_size = size;
 		}
 
 		public String getString() {
-			return String.format("%s, use %s, size[%d]", _cpEntry, _stringToUse, _size);
+			return String.format("%s%s, use %s, size[%d]", _cpEntry, _fromJarFile ? "(Jar)" : "(Dir)", _stringToUse,
+					_size);
 		}
 
 		@Override
@@ -86,7 +89,7 @@ public class ResourcesLister {
 								Resource rsrc = null;
 								if (matcher.find()) {
 									try {
-										rsrc = new Resource(cpEntryPath,
+										rsrc = new Resource(cpEntryPath, /* fromJarFile= */false,
 												pathString.substring(matcher.start() + pckgNameLenP1),
 												Files.size(path));
 									} catch (final IOException e) {
@@ -120,9 +123,14 @@ public class ResourcesLister {
 									if (jarEntryName.startsWith(pckgName1)) {
 										toUse = jarEntryName.substring(matcher.start() + pckgNameLenP1);
 									} else {
+										/**
+										 * The jarEntry does not start with "com.skagit..." Must be resources, and we
+										 * need the entire absolute path within the jarFile.
+										 */
 										toUse = "/" + jarEntryName;
 									}
-									final Resource rsrc = new Resource(cpEntryPath, toUse, jarEntry.getSize());
+									final Resource rsrc = new Resource(cpEntryPath, /* fromJarFile= */true, toUse,
+											jarEntry.getSize());
 									return new Pair<String, Resource>(cpEntry, rsrc);
 								}
 								return new Pair<String, Resource>(cpEntry, null);
