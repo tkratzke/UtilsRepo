@@ -91,7 +91,7 @@ public class ResourcesLister {
 		/** Compute the pattern for the jarEntries in jarFiles. */
 		final String pckgName1 = pckgName.replace('.', '/') + '/';
 		final String regEx1 = pckgName1 + regExForFileName.replace("\\\\", "/");
-		final Pattern pattern1 = Pattern.compile(regEx1 + "xxx"); // TMK!!
+		final Pattern pattern1 = Pattern.compile(regEx1);
 
 		for (final String cpEntry : _CpEntries) {
 			final Path cpEntryPath = Paths.get(cpEntry);
