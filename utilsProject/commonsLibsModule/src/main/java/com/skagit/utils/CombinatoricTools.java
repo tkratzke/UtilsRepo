@@ -682,20 +682,12 @@ public class CombinatoricTools {
 	 * <pre>
 	 * Returns a number 0, ..., |m|-1.
 	 *   (5,3) = (5,-3) = 2.
-	 *   (-5,3) = 1
-	 *   (-5,-3) = 1.
+	 *   (-5,3) = (-5,-3) = 1.
 	 * </pre>
 	 */
 	public static int generalMod(final int n, final int m) {
 		final int absM = Math.abs(m);
-		if (absM == 1) {
-			return 0;
-		}
-		if (n >= 0) {
-			return n % absM;
-		}
-		final int nn = m - (-n % m);
-		return nn == m ? 0 : nn;
+		return (n % absM + absM) % absM;
 	}
 
 	public static int getClosest(final long[] longs, final long ell) {

@@ -449,11 +449,7 @@ public class NumericalRoutines implements Constants0 {
 
 	public static double generalMod(final double n, final double m) {
 		final double absM = Math.abs(m);
-		if (n >= 0d) {
-			return n % absM;
-		}
-		final double nn = m - (-n % m);
-		return nn == m ? 0d : nn;
+		return (n % absM + absM) % absM;
 	}
 
 	public static double[] linearCombination(final double alpha, final double beta, final double[] b0,

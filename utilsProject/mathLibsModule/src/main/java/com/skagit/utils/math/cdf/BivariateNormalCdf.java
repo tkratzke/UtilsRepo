@@ -212,8 +212,7 @@ public class BivariateNormalCdf extends Cdf {
 		final Matrix X = new Matrix(new double[][] { new double[] { x - getMeanX(), y - getMeanY() } });
 		final Matrix chiSqMtx = (X.times(_sigmaSqInv)).times(X.transpose());
 		final double chiSq = chiSqMtx.get(0, 0);
-		final double containment = ChiSq2CumulativeProbability(chiSq);
-		return containment;
+		return ChiSq2CumulativeProbability(chiSq);
 	}
 
 	/**
@@ -227,7 +226,6 @@ public class BivariateNormalCdf extends Cdf {
 		for (int k = 0; k < n; ++k) {
 			acc.add(x[k], y[k], weights == null ? 1d : weights[k]);
 		}
-		//
 		/** Following line sets _mean and _var of acc. */
 		final double[][] var = acc.getVar();
 		final double[] means = acc.getMean();
@@ -352,8 +350,7 @@ public class BivariateNormalCdf extends Cdf {
 	public static double standardDeviationsToContainmentRadius(final double containment, final double sigma0,
 			final double sigma1) {
 		final double chiSq = InverseChiSq2CumulativeProbability(containment);
-		final double containmentRadius = Math.sqrt(chiSq * sigma0 * sigma1);
-		return containmentRadius;
+		return Math.sqrt(chiSq * sigma0 * sigma1);
 	}
 
 	public static double[] probableErrorRadiiToContainmentRadii(final double probableErrorSmiMjrIn,
@@ -383,8 +380,7 @@ public class BivariateNormalCdf extends Cdf {
 	 * </pre>
 	 */
 	public static double ChiSq2CumulativeProbability(final double chiSq) {
-		final double prob = 1d - Math.exp(-chiSq / 2d);
-		return prob;
+		return 1d - Math.exp(-chiSq / 2d);
 	}
 
 	/** Usually, we have to take the sqrt of the return value. */
